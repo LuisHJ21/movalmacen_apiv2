@@ -67,7 +67,7 @@ class ValeController
         }
 
         $nro_vale = $result['nro_vale'] ?? '';
-        $codParte = $data['codParte'] ?? '';
+        //$codParte = $data['planDiario'] ?? '';
 
         foreach ($list_articulos as $key => $articulo) {
             if ($data['tMov'] == 'S04') {
@@ -93,7 +93,7 @@ class ValeController
                     $det_vale['message']['nromov'],
                     $det_vale['message']['orgmov'],
                     substr($data['tMov'], 0, 1),
-                    $codParte
+                    $articulo['planDiario'] ?? ''
                 );
 
 
