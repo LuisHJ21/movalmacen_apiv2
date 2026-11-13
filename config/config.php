@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 const BD_USE = "prueba";
 const DB_DATA = [
-    'prueba' => ["rf_prueba7", "rf_prueba7", "ORCL_FISHOLG"],
+    'prueba' => ["rf_prueba1", "rf_prueba1", "ORCL_FISHOLG_WEB"],
     'produccion' => ["ref_fisholg", "ref_fisholg", "ORCL_FISHOLG_WEB"],
 ];
 

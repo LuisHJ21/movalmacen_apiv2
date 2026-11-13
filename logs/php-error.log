@@ -238,3 +238,18 @@ ORA-06512: at line 1
 [29-Oct-2026 09:00:24 America/Lima] Oracle: ORA-20001: EL PESO que queda disponible es  y NO 3.2
 ORA-06512: at "RF_PRUEBA7.USP_INSERTA_HISTORIAL_PALLET_TRASLADO", line 100
 ORA-06512: at line 1
+[13-Nov-2026 16:17:15 America/Lima] PHP Fatal error:  Uncaught Error: Call to a member function post() on null in D:\WEBSITES\movAlmacen\API\app\routes\web.php:12
+Stack trace:
+#0 D:\WEBSITES\movAlmacen\API\index.php(8): require_once()
+#1 {main}
+  thrown in D:\WEBSITES\movAlmacen\API\app\routes\web.php on line 12
+[13-Nov-2026 16:17:18 America/Lima] PHP Fatal error:  Uncaught Error: Call to a member function post() on null in D:\WEBSITES\movAlmacen\API\app\routes\web.php:12
+Stack trace:
+#0 D:\WEBSITES\movAlmacen\API\index.php(8): require_once()
+#1 {main}
+  thrown in D:\WEBSITES\movAlmacen\API\app\routes\web.php on line 12
+[13-Nov-2026 16:21:33 America/Lima] PHP Fatal error:  Uncaught Error: Call to a member function post() on null in D:\WEBSITES\movAlmacen\API\app\routes\web.php:12
+Stack trace:
+#0 D:\WEBSITES\movAlmacen\API\index.php(8): require_once()
+#1 {main}
+  thrown in D:\WEBSITES\movAlmacen\API\app\routes\web.php on line 12
