@@ -253,3 +253,61 @@ Stack trace:
 #0 D:\WEBSITES\movAlmacen\API\index.php(8): require_once()
 #1 {main}
   thrown in D:\WEBSITES\movAlmacen\API\app\routes\web.php on line 12
+[30-Nov-2026 02:02:30 America/Lima] Oracle: ORA-00923: FROM keyword not found where expected
+[30-Nov-2026 02:58:28 America/Lima] Oracle: ORA-06550: line 1, column 13:
+PLS-00382: expression is of wrong type
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+[30-Nov-2026 02:58:28 America/Lima] Unhandled API exception: RuntimeException: Error de base de datos in D:\WebSites\movAlmacen\API\app\core\Database.php:73
+Stack trace:
+#0 D:\WebSites\movAlmacen\API\app\models\ReferencesModel.php(69): Database::execute(Resource id #3)
+#1 D:\WebSites\movAlmacen\API\app\controllers\ReferencesController.php(48): ReferencesModel->getReferencesProy('011025.0069', '')
+#2 D:\WebSites\movAlmacen\API\app\core\Router.php(98): ReferencesController->obtenerReferenciasProy(Object(Request))
+#3 D:\WebSites\movAlmacen\API\index.php(25): Router->resolve()
+#4 D:\WebSites\movAlmacen\API\app\middleware\HttpLogMiddleware.php(9): {closure}()
+#5 D:\WebSites\movAlmacen\API\index.php(22): HttpLogMiddleware::handle(Object(Closure))
+#6 {main}
+[30-Nov-2026 02:59:40 America/Lima] Oracle: ORA-01036: illegal variable name/number
+[30-Nov-2026 02:59:40 America/Lima] Unhandled API exception: RuntimeException: Error de base de datos in D:\WebSites\movAlmacen\API\app\core\Database.php:44
+Stack trace:
+#0 D:\WebSites\movAlmacen\API\app\models\ReferencesModel.php(68): Database::bind(Resource id #3, ':r', '', 300)
+#1 D:\WebSites\movAlmacen\API\app\controllers\ReferencesController.php(48): ReferencesModel->getReferencesProy('011025.0069', '')
+#2 D:\WebSites\movAlmacen\API\app\core\Router.php(98): ReferencesController->obtenerReferenciasProy(Object(Request))
+#3 D:\WebSites\movAlmacen\API\index.php(25): Router->resolve()
+#4 D:\WebSites\movAlmacen\API\app\middleware\HttpLogMiddleware.php(9): {closure}()
+#5 D:\WebSites\movAlmacen\API\index.php(22): HttpLogMiddleware::handle(Object(Closure))
+#6 {main}
+[30-Nov-2026 03:00:30 America/Lima] Oracle: ORA-01036: illegal variable name/number
+[30-Nov-2026 03:00:30 America/Lima] Unhandled API exception: RuntimeException: Error de base de datos in D:\WebSites\movAlmacen\API\app\core\Database.php:44
+Stack trace:
+#0 D:\WebSites\movAlmacen\API\app\models\ReferencesModel.php(67): Database::bind(Resource id #3, ':r', '', 300)
+#1 D:\WebSites\movAlmacen\API\app\controllers\ReferencesController.php(48): ReferencesModel->getReferencesProy('011025.0069', '')
+#2 D:\WebSites\movAlmacen\API\app\core\Router.php(98): ReferencesController->obtenerReferenciasProy(Object(Request))
+#3 D:\WebSites\movAlmacen\API\index.php(25): Router->resolve()
+#4 D:\WebSites\movAlmacen\API\app\middleware\HttpLogMiddleware.php(9): {closure}()
+#5 D:\WebSites\movAlmacen\API\index.php(22): HttpLogMiddleware::handle(Object(Closure))
+#6 {main}
+[30-Nov-2026 03:00:36 America/Lima] Oracle: ORA-01036: illegal variable name/number
+[30-Nov-2026 03:00:36 America/Lima] Unhandled API exception: RuntimeException: Error de base de datos in D:\WebSites\movAlmacen\API\app\core\Database.php:44
+Stack trace:
+#0 D:\WebSites\movAlmacen\API\app\models\ReferencesModel.php(67): Database::bind(Resource id #3, ':r', '', 300)
+#1 D:\WebSites\movAlmacen\API\app\controllers\ReferencesController.php(48): ReferencesModel->getReferencesProy('011025.0069', '')
+#2 D:\WebSites\movAlmacen\API\app\core\Router.php(98): ReferencesController->obtenerReferenciasProy(Object(Request))
+#3 D:\WebSites\movAlmacen\API\index.php(25): Router->resolve()
+#4 D:\WebSites\movAlmacen\API\app\middleware\HttpLogMiddleware.php(9): {closure}()
+#5 D:\WebSites\movAlmacen\API\index.php(22): HttpLogMiddleware::handle(Object(Closure))
+#6 {main}
+[30-Nov-2026 03:13:55 America/Lima] Oracle: ORA-06550: line 1, column 18:
+PLS-00905: object RF_PRUEBA1.USF_GET_PROY_OC is invalid
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+[30-Nov-2026 03:13:55 America/Lima] Unhandled API exception: RuntimeException: Error de base de datos in D:\WebSites\movAlmacen\API\app\core\Database.php:73
+Stack trace:
+#0 D:\WebSites\movAlmacen\API\app\models\ReferencesModel.php(70): Database::execute(Resource id #39)
+#1 D:\WebSites\movAlmacen\API\app\controllers\ReferencesController.php(48): ReferencesModel->getReferencesProy('011025.0069', '')
+#2 D:\WebSites\movAlmacen\API\app\core\Router.php(98): ReferencesController->obtenerReferenciasProy(Object(Request))
+#3 D:\WebSites\movAlmacen\API\index.php(25): Router->resolve()
+#4 D:\WebSites\movAlmacen\API\app\middleware\HttpLogMiddleware.php(9): {closure}()
+#5 D:\WebSites\movAlmacen\API\index.php(22): HttpLogMiddleware::handle(Object(Closure))
+#6 {main}
+[30-Nov-2026 04:32:34 America/Lima] Oracle: ORA-00936: missing expression

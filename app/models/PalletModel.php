@@ -375,4 +375,98 @@ class PalletModel
         oci_free_statement($stmt);
         return true;
     }
+
+
+    public function savePallet($conn, array $datos)
+    {
+
+
+        $codigoPallet = '';
+        $observacion = isset($datos['observacion']) ? strtoupper($datos['observacion']) : '';
+        $consulta = "begin USP_INSERTA_PALLET(:bultos,:pesototal,:usuario,:estado,:observacion,:pallet);end;";
+
+        $stmt = oci_parse($conn, $consulta);
+        $estado = isset($datos['estado']) ? $datos['estado'] : '1';
+
+
+        Database::bind($stmt, ':bultos', $datos['bultosT']);
+        Database::bind($stmt, ':pesototal', $datos['pesoT']);
+        Database::bind($stmt, ':usuario', $datos['usuario']);
+        Database::bind($stmt, ':estado', $estado);
+        Database::bind($stmt, ':observacion', $observacion);
+        Database::bind($stmt, ':pallet', $codigoPallet, 10);
+
+        if (!$stmt) {
+
+            throw new ApiException('pallet_save_error', oci_error($conn)['message'], 400);
+        }
+
+
+        $rs = Database::execute($stmt);
+
+
+        if ($rs == false) {
+            throw new ApiException('pallet_save_error', oci_error($stmt)['message'], 400);
+        } else {
+            // oci_commit($db);
+            $respuesta =
+
+                [
+                    'success' => true,
+                    'pallet' => $codigoPallet
+                ];
+        }
+
+        oci_free_statement($stmt);
+
+
+        return $respuesta;
+    }
+
+    public function save_pallet_det($conn, string $pallet, array $detalle, string $usuario)
+    {
+
+        $consulta = "begin USP_INSERTA_PALLET_DET_LOGIS(:pallet,:bultos,:peso,:usuario,:orgAmp,:movAmp,:articulo);end;";
+
+        $stmt = oci_parse($conn, $consulta);
+
+        $pallet = trim($pallet);
+
+
+        Database::bind($stmt, ':articulo', $detalle['codart']);
+        Database::bind($stmt, ':pallet', $pallet);
+
+        Database::bind($stmt, ':bultos', $detalle['bultos']);
+        Database::bind($stmt, ':peso', $detalle['peso']);
+
+        Database::bind($stmt, ':usuario', $usuario);
+        Database::bind($stmt, ':orgAmp', $detalle['orgamp']);
+        Database::bind($stmt, ':movAmp', $detalle['movamp']);
+
+
+        if (!$stmt) {
+
+            throw new ApiException('pallet_det_save_error', oci_error($conn)['message'], 400);
+        }
+
+
+        $rs = oci_execute($stmt, OCI_NO_AUTO_COMMIT);
+
+        if ($rs == false) {
+            throw new ApiException('pallet_det_save_error', oci_error($stmt)['message'], 400);
+        } else {
+            // oci_commit($db);
+            $respuesta =
+
+                [
+                    'result' => 'success',
+                    'mensaje' => 'exito'
+                ];
+        }
+
+        oci_free_statement($stmt);
+        // oci_close($db); 
+
+        return $respuesta;
+    }
 }

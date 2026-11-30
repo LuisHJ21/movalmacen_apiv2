@@ -32,4 +32,22 @@ class ReferencesController
         header('Cache-Control: no-store');
         return ['success' => true, 'data' => $result];
     }
+
+    public function obtenerReferenciasProy(Request $request)
+    {
+        $data = $request->getParams();
+
+        if (!is_array($data) || !isset($data['codArt']) || !is_string($data['codArt']) || trim($data['codArt']) === '') {
+            throw new ApiException('cod_art_required', 'Código de artículo es requerido', 400);
+        }
+
+        // if (!is_array($data) || !isset($data['oc']) || !is_string($data['oc']) || trim($data['oc']) === '') {
+        //     throw new ApiException('oc_required', 'Número de orden de compra es requerido', 400);
+        // }
+
+        $result = $this->referencesModel->getReferencesProy(trim($data['codArt']), trim($data['oc']));
+
+        header('Cache-Control: no-store');
+        return ['success' => true, 'data' => $result];
+    }
 }

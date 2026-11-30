@@ -47,45 +47,43 @@ class ReferencesModel
 
         return $data;
     }
-}
 
-/* class otModel extends mainModel
-{
-    public function getOts($cod_art, $mov_alm, $nro_doc)
+
+    public function getReferencesProy(string $articulo, string $oc)
     {
-        $db = mainModel::conectar();
+        $conn = Database::connection();
 
-        $tipo_mov = substr($mov_alm, 0, 1);
+        $result = "";
 
-        if ($tipo_mov !== 'I' && trim($nro_doc) === '') {
-            return [];
-        }
-        if ($tipo_mov === 'I' && trim($nro_doc) === '') {
-            return [
-                'result' => 'error',
-                'message' => 'SE SOLICITA NÚMERO DE REFERENCIA'
-            ];
-        }
-        $consulta = "SELECT * FROM USF_INFO_VALES_OT_OV_APP('$cod_art','$mov_alm','$nro_doc')";
-        $query = oci_parse($db, $consulta);
+        $sql = "begin :cursor := usf_get_proy_oc(:oc,:art); end;";
 
-        $data = [];
+        $stmt = OCI_Parse($conn, $sql);
 
-        oci_execute($query);
+        $cursor = oci_new_cursor($conn);
 
-        while ($row = oci_fetch_row($query)) {
-            $data[] = [
-                'nro' => trim($row[0] ?? ''),
-                'desc' => trim($row[1] ?? ''),
-                'tipo' => trim($row[2] ?? ''),
-                'almacen' => trim($row[4] ?? ''),
-                'nroMov' => trim($row[5] ?? ''),
-                'restante' => trim($row[3] ?? ''),
-                'ot_tipo' => trim($row[6] ?? ''),
-            ];
+        Database::bind($stmt, ':cursor', $cursor, -1, OCI_B_CURSOR);
+        Database::bind($stmt, ':art', $articulo);
+        Database::bind($stmt, ':oc', $oc);
+
+
+
+        Database::execute($stmt);
+        oci_execute($cursor);
+
+        if (!empty($cursor)) {
+            while ($row = oci_fetch_assoc($cursor)) {
+
+                $data[] = $row;
+            }
         }
 
-        oci_free_statement($query);
+        if (empty($data)) {
+            throw new ApiException('oc_info_error', 'No existen ordenes de compra', 404);
+        }
+
+        oci_free_statement($stmt);
+        oci_free_cursor($cursor);
+
         return $data;
     }
-} */
+}

@@ -2,7 +2,9 @@
 
 require_once __DIR__ . '/../models/PalletModel.php';
 require_once __DIR__ . '/../core/JwtService.php';
+require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../core/ApiException.php';
+
 
 class PalletController
 {
@@ -80,5 +82,31 @@ class PalletController
         $result = $this->palletModel->DataPalletForTransfer($data);
         header('Cache-Control: no-store');
         return ['success' => true, 'data' => $result];
+    }
+
+    public function crearPallet(Request $request)
+    {
+        $data = $request->getBody();
+        $conn = Database::connection();
+
+
+        if (!is_array($data) || !isset($data['usuario']) || !is_string($data['usuario']) || trim($data['usuario']) === '') {
+            throw new ApiException('usuario_required', 'Usuario es requerido', 400);
+        }
+
+        $result = $this->palletModel->savePallet($conn, $data);
+
+        $numPallet = $result['pallet'] ?? '';
+
+        $list_articulos = $data['detalles'] ?? [];
+
+        foreach ($list_articulos as $articulo) {
+            $this->palletModel->save_pallet_det($conn, $numPallet, $articulo, $data['usuario']);
+        }
+
+        Database::commit($conn);
+
+        header('Cache-Control: no-store');
+        return ['success' => true, 'pallet' => $result['pallet']];
     }
 }
