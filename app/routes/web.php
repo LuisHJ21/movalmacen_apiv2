@@ -26,6 +26,7 @@ $router->get('/almacen/logistica', 'AlmacenController@obtenerAlmacenesLogistica'
 $router->get('/almacen/tipo-movimiento', 'AlmacenController@ObtenerTipoMovimiento');
 $router->get('/almacen/almacen-ubicacion', 'AlmacenController@obtenerAlmacenUbicacion');
 $router->get('/almacen/matriz', 'AlmacenController@obtenerMatriz');
+$router->get('/almacen/articulos-disponibles', 'AlmacenController@obtenerArticulosDisponibles');
 
 $router->get('/ubicacion', 'UbicacionController@obtenerUbicaciones');
 $router->get('/ubicacion/filtro', 'UbicacionController@obtenerUbicacionesFiltro');

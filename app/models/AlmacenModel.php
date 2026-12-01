@@ -90,8 +90,8 @@ class AlmacenModel
         $conn = Database::connection();
 
         $sql = "SELECT distinct a.tipo_mov as cod_mov,substr(a.tipo_mov,1,1) as tipo_mov,  
-a.desc_tipo_mov as nom_mov,a.Flag_Clase_Mov as clase_mov,a.flag_contabiliza as f_contabiliza,
-a.flag_solicita_ref as f_ref, c.flag_estado as f_solcita_plan
+        a.desc_tipo_mov as nom_mov,a.Flag_Clase_Mov as clase_mov,a.flag_contabiliza as f_contabiliza,
+        a.flag_solicita_ref as f_ref, c.flag_estado as f_solcita_plan
             FROM  articulo_mov_tipo a,
                 almacen_tipo_mov  b,
                 TIPO_MOV_PLAN_DIARIO c
@@ -194,6 +194,34 @@ a.flag_solicita_ref as f_ref, c.flag_estado as f_solcita_plan
 
         if (empty($data)) {
             throw new ApiException('matriz_not_found', 'Matriz no encontrada', 404);
+        }
+
+        oci_free_statement($stmt);
+
+        return $data;
+    }
+
+     public function getArtDisponibles(string $almacen)
+    {
+
+       $db = Database::connection();
+       $data = [];
+
+        $sql = "SELECT a.cod_art,a.desc_art,aa.sldo_total,a.peso_und,a.und  from articulo a,articulo_almacen aa where a.cod_art=aa.cod_art and aa.almacen=:almacen and aa.sldo_total>0";
+
+        $stmt = Database::prepare($db, $sql);
+        Database::bind($stmt, ':almacen', $almacen);
+
+        Database::execute($stmt);
+
+
+        while ($row = oci_fetch_assoc($stmt)) {
+
+            $data[] = array_map('trim', $row);
+        }
+
+        if (empty($data)) {
+            throw new ApiException('articulos_no_disponibles', 'Artículos no disponibles', 404);
         }
 
         oci_free_statement($stmt);

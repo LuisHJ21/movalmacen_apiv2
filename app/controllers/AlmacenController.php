@@ -75,4 +75,18 @@ class AlmacenController
         header('Cache-Control: no-store');
         return ['success' => true, 'data' => $result];
     }
+
+    public function obtenerArticulosDisponibles(Request $request)
+    {
+        $data = $request->getParams();
+
+        if (!is_array($data) || !isset($data['almacen']) || !is_string($data['almacen']) || trim($data['almacen']) === '') {
+            throw new ApiException('almacen_required', 'Almacén es requerido', 400);
+        }
+
+        $result = $this->almacenModel->getArtDisponibles(trim($data['almacen']));
+
+        header('Cache-Control: no-store');
+        return ['success' => true, 'data' => $result];
+    }
 }
