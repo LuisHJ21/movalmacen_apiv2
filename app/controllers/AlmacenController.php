@@ -18,6 +18,13 @@ class AlmacenController
         header('Cache-Control: no-store');
         return ['success' => true, 'data' => $result];
     }
+     public function obtenerAlmacenesLogistica()
+    {
+        $result = $this->almacenModel->getAlmacenes();
+
+        header('Cache-Control: no-store');
+        return ['success' => true, 'data' => $result];
+    }
 
     public function ObtenerTipoMovimiento(Request $request)
     {
