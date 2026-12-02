@@ -47,3 +47,4 @@ $router->post('/caja/leer', 'CajaController@leer');
 $router->post('/transferpallet', 'TransferPalletController@GenerarTraslado');
 
 $router->get('/articulo', 'ArticuloController@getArtInfo');
+$router->get('/lote', 'LoteController@ObtenerLotes');
