@@ -29,7 +29,7 @@ class TransferenciaController
         if (!is_array($data) || !isset($data['usuario']) || trim($data['usuario']) === '') {
             throw new ApiException('user_required', 'Usuario es requerido', 400);
         }
-        if (!is_array($data) || !isset($data['pallet']) || trim($data['pallet']) === '') {
+        if ((!is_array($data) || !isset($data['pallet']) || trim($data['pallet']) === '') && $data['almOrigen'] !== 'ALPRTE') {
             throw new ApiException('pallet_required', 'Pallet es requerido', 400);
         }
         if (!is_array($data) || !isset($data['almOrigen']) || trim($data['almOrigen']) === '') {
