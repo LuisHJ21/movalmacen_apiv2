@@ -311,3 +311,8 @@ Stack trace:
 #5 D:\WebSites\movAlmacen\API\index.php(22): HttpLogMiddleware::handle(Object(Closure))
 #6 {main}
 [30-Nov-2026 04:32:34 America/Lima] Oracle: ORA-00936: missing expression
+[02-Dec-2026 23:40:09 America/Lima] Oracle: ORA-20000: Mes contable cerrado para asientos por proceso
+ORA-06512: at "RF_PRUEBA1.TIB_ALM_VALE_MOV", line 23
+ORA-04088: error during execution of trigger 'RF_PRUEBA1.TIB_ALM_VALE_MOV'
+ORA-06512: at "RF_PRUEBA1.USP_SAVE_VALE_APP", line 90
+ORA-06512: at line 1
