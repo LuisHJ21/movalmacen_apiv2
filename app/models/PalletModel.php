@@ -383,7 +383,8 @@ class PalletModel
 
         $codigoPallet = '';
         $observacion = isset($datos['observacion']) ? strtoupper($datos['observacion']) : '';
-        $consulta = "begin USP_INSERTA_PALLET(:bultos,:pesototal,:usuario,:estado,:observacion,:pallet);end;";
+        $tipoPallet = isset($datos['tipo_pallet']) ? $datos['tipo_pallet'] : 'L';
+        $consulta = "begin USP_INSERTA_PALLET(:bultos,:pesototal,:usuario,:estado,:observacion,:tipo_pallet,:pallet);end;";
 
         $stmt = oci_parse($conn, $consulta);
         $estado = isset($datos['estado']) ? $datos['estado'] : '1';
@@ -394,6 +395,7 @@ class PalletModel
         Database::bind($stmt, ':usuario', $datos['usuario']);
         Database::bind($stmt, ':estado', $estado);
         Database::bind($stmt, ':observacion', $observacion);
+        Database::bind($stmt, ':tipo_pallet', $tipoPallet);
         Database::bind($stmt, ':pallet', $codigoPallet, 10);
 
         if (!$stmt) {
